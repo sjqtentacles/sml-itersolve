@@ -54,7 +54,8 @@ Smaller SPD system, A = [[4,1],[1,3]], b = [1,2]:
 ## Known limitations
 
 - **CG only applies to SPD matrices**: passing a non-symmetric or indefinite
-  matrix produces silently incorrect results or divergence.
+  matrix may produce silently incorrect results or divergence. If a step cannot
+  be computed at all, `cg` raises `IterSolve.Breakdown`.
 - **No preconditioner**: convergence depends on the condition number of `A`;
   ill-conditioned systems may require many iterations or fail to converge.
 - **No GMRES / BiCGSTAB**: general non-symmetric systems are not yet supported.
